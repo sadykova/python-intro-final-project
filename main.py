@@ -67,7 +67,6 @@ def main():
     while True:
         option=show_menu()  
         if option == "1":
-           search = int(input("Enter a publication year: "))
            try:
             search = int(input("Enter a publication year: "))
             results = [book for book in records if book.get('first_publish_year') == search]
