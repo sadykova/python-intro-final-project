@@ -1,10 +1,10 @@
-# [Project Title]
+# Tolkien Book Finder
 
-A brief one- or two-sentence description of what this program does.
+Tolkien Book Finder is a simple Python program that allows users to explore J.R.R. Tolkien's books by searching for titles or filtering by publication year.
 
 ## API
 
-This project uses the [API Name](https://api-url-here.com) API.
+This project uses the Open Library (https://openlibrary.org/search.json?author=tolkien) API.
 
 ## Installation
 
@@ -31,12 +31,16 @@ This project uses the [API Name](https://api-url-here.com) API.
 ```bash
 python main.py
 ```
-
-Describe what happens when the program runs — what prompt(s) appear and what the user can do.
+Tolkien Book Finder is a simple Python program that allows users to explore J.R.R. Tolkien's books. It gets book information from the Open Library API and processes the data to keep only the details needed for searching by title or publication year.
 
 ## CLI Interactions
 
-Describe each interaction your CLI supports. For example:
+When the program starts, users are greeted with a menu offering three options:
 
-- **Filter by region** — enter a region name to see all matching records
-- **Look up by name** — enter a name to see details for one specific record
+**Search by publication year**: Enter a year to see all of Tolkien's books published that year.
+
+**Search by title**: Enter a full or partial title to find matching books.
+
+**Exit**: Select this option to close the program.
+
+Users can search by just part of a title, so they don't have to remember the exact book name to find what they're looking for.
