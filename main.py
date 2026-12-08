@@ -55,10 +55,13 @@ def show_menu():
 
 def main():
     raw = fetch_data()
-    data = raw["docs"]
 
-    if not data:
+    if not raw:
+        print("Couldn't load the books. Please try again later.")
         return
+    else:
+        data = raw["docs"]
+
     
     records = process_data(data)
 
