@@ -62,17 +62,18 @@ def main():
     else:
         data = raw["docs"]
 
-    
     records = process_data(data)
 
     while True:
         option=show_menu()  
         if option == "1":
            search = int(input("Enter a publication year: "))
-           results = [book for book in records if book.get('first_publish_year') == search]
-           display_results(results)
-
-
+           try:
+            results = [book for book in records if book.get('first_publish_year') == search]
+            display_results(results)
+           except ValueError:
+            print("Invalid choice. Please enter a year.")
+            
         elif option == "2":
             search = input("Enter a title: ").strip().lower()
             results = [book for book in records if search in book.get("title").lower()]
