@@ -37,10 +37,10 @@ Tolkien Book Finder is a simple Python program that allows users to explore J.R.
 
 When the program starts, users are greeted with a menu offering three options:
 
-**Search by publication year**: Enter a year to see all of Tolkien's books published that year.
+**1.Search by publication year**: Enter a year to see all of Tolkien's books published that year.
 
-**Search by title**: Enter a full or partial title to find matching books.
+**2.Search by title**: Enter a full or partial title to find matching books.
 
-**Exit**: Select this option to close the program.
+**3.Exit**: Select this option to close the program.
 
 Users can search by just part of a title, so they don't have to remember the exact book name to find what they're looking for.
