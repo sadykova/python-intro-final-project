@@ -1,9 +1,15 @@
 import requests
+import csv
+from collections import Counter
+
+
+
 #this program asks a user to input a year and prints out books that were published that year by Tolkien
 
 API_URL = "https://openlibrary.org/search.json?author=tolkien"  # Replace with your chosen API endpoint
 
 
+#get raw data
 def fetch_data():
    """Fetch data from the API. Returns the raw JSON response, or an empty list on failure."""
    try:
@@ -15,19 +21,78 @@ def fetch_data():
        return []
 
 
+#inspect the raw data to understand which fields are available, type of each field and how many values are missing
+def inspect_data(records):
+    # Get all variable names
+    fields = set()
+
+    for record in records:
+        fields.update(record.keys())
+
+    # Check each field
+    for field in sorted(fields):
+        types = Counter()
+        missing = 0
+        null_values = 0
+
+        for record in records:
+            if field not in record:
+                missing += 1
+            elif record[field] is None:
+                null_values += 1
+            else:
+                types[type(record[field]).__name__] += 1
+
+        #Print out a report
+        print(f"\nField: {field}")
+        print(f"Data types: {dict(types)}")
+        print(f"Missing fields: {missing}") #data is missing
+        print(f"Null values: {null_values}") #data has None/Null as a value
+
+# raw = fetch_data()
+# data = raw["docs"]
+# print(inspect_data(data))
+
 
 def process_data(data):
    """Extract and transform the fields you need. Returns a list of dictionaries."""
    cleaned_books = []
 
    for book in data:
+       title = book.get("title") or "N/A"
+       first_publish_year = book.get("first_publish_year") or "N/A"
+
+       if title == "N/A" or first_publish_year == "N/A":
+           continue
+
        cleaned_book = {
-           "title": book.get("title", "N/A"),
-           "first_publish_year": book.get("first_publish_year", "N/A")
+           "title": title,
+           "first_publish_year": first_publish_year
        }
        cleaned_books.append(cleaned_book)
    return cleaned_books
 
+
+def export_to_csv(cleaned, filename):
+    """Export a list of dicts to a CSV file."""
+   
+    if not cleaned:
+        print("No records to export.")
+        return
+
+    fieldnames = set()
+
+    for observation in cleaned:
+        fieldnames.update(observation.keys())
+
+    fieldnames = sorted(fieldnames)
+
+    with open(filename, "w", newline="") as f:
+        writer = csv.DictWriter(f, fieldnames=fieldnames)
+        writer.writeheader()
+        writer.writerows(cleaned)
+
+    print(f"Exported {len(cleaned)} records to {filename}.")
 
 
 def display_results(results):
@@ -63,6 +128,7 @@ def main():
         data = raw["docs"]
 
     records = process_data(data)
+    export_to_csv(records, "tolkien_data.csv")
 
     while True:
         option=show_menu()  
