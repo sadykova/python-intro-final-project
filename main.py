@@ -49,6 +49,11 @@ def inspect_data(records):
         print(f"Missing fields: {missing}") #data is missing
         print(f"Null values: {null_values}") #data has None/Null as a value
 
+# raw = fetch_data()
+# data = raw["docs"]
+# print(inspect_data(data))
+
+
 def process_data(data):
    """Extract and transform the fields you need. Returns a list of dictionaries."""
    cleaned_books = []
