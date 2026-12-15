@@ -89,12 +89,6 @@ def export_to_csv(cleaned, filename):
 
     print(f"Exported {len(cleaned)} records to {filename}.")
 
-raw_data = fetch_data()
-data = raw_data["docs"]
-inspected = inspect_data(data)
-cleaned = process_data(inspected)
-export_to_csv(cleaned, "tolkien_data.csv")
-
 
 def display_results(results):
     """Print results to the terminal in a readable format."""
@@ -129,6 +123,7 @@ def main():
         data = raw["docs"]
 
     records = process_data(data)
+    export_to_csv(records, "tolkien_data.csv")
 
     while True:
         option=show_menu()  
