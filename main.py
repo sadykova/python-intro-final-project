@@ -91,7 +91,8 @@ def export_to_csv(cleaned, filename):
 
 raw_data = fetch_data()
 data = raw_data["docs"]
-cleaned = process_data(data)
+inspected = inspect_data(data)
+cleaned = process_data(inspected)
 export_to_csv(cleaned, "tolkien_data.csv")
 
 
